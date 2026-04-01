@@ -1,0 +1,111 @@
+﻿<Page x:Class="Cinema.trangkhach.BookingPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Booking" Background="#0A0A0B">
+
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,40">
+            <Button Click="Back_Click" Content="⬅" Background="Transparent" Foreground="Gray" 
+                    FontSize="24" HorizontalAlignment="Left" BorderThickness="0" Cursor="Hand"/>
+
+            <StackPanel HorizontalAlignment="Center">
+                <TextBlock x:Name="txtStepName" Text="BƯỚC 1: CHỌN LOẠI VÉ" Foreground="#D4A05D" FontSize="20" FontWeight="Bold"/>
+                <ProgressBar x:Name="pgBooking" Value="20" Height="4" Width="400" Background="#222" Foreground="#D4A05D" Margin="0,10,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <StackPanel x:Name="Step1" Visibility="Visible">
+                <Border Background="#151516" CornerRadius="12" Padding="20" Margin="0,0,0,10">
+                    <Grid>
+                        <TextBlock Text="Người lớn (80.000đ)" Foreground="White" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="-" Width="30" Click="UpdateTicket_Click" Tag="AdultMinus"/>
+                            <TextBlock x:Name="txtAdultCount" Text="0" Foreground="White" Margin="15,0" VerticalAlignment="Center" FontWeight="Bold"/>
+                            <Button Content="+" Width="30" Click="UpdateTicket_Click" Tag="AdultPlus"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border Background="#151516" CornerRadius="12" Padding="20" Margin="0,0,0,10">
+                    <Grid>
+                        <TextBlock Text="Trẻ em (45.000đ)" Foreground="White" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="-" Width="30" Click="UpdateTicket_Click" Tag="ChildMinus"/>
+                            <TextBlock x:Name="txtChildCount" Text="0" Foreground="White" Margin="15,0" VerticalAlignment="Center" FontWeight="Bold"/>
+                            <Button Content="+" Width="30" Click="UpdateTicket_Click" Tag="ChildPlus"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="Step2" Visibility="Collapsed">
+                <Rectangle Fill="White" Height="4" Margin="80,0,80,40"/>
+                <TextBlock x:Name="txtSeatInfo" Text="Vui lòng chọn 0 ghế" Foreground="#D4A05D" HorizontalAlignment="Center" Margin="0,0,0,20" FontWeight="Bold"/>
+                <ItemsControl x:Name="SeatGrid">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="10"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox Content="{Binding SeatName}" Width="40" Height="40" Margin="5" Foreground="White" Click="Seat_Click" Style="{StaticResource {x:Static ToolBar.CheckBoxStyleKey}}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <StackPanel x:Name="Step3" Visibility="Collapsed">
+                <TextBlock Text="CHỌN COMBO ƯU ĐÃI" Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,20"/>
+                <Border Background="#151516" CornerRadius="12" Padding="20" Margin="0,0,0,10">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="MY COMBO (85.000đ)" Foreground="White" FontWeight="Bold"/>
+                            <TextBlock Text="1 Bắp lớn + 1 Nước siêu lớn" Foreground="Gray" FontSize="11"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="-" Width="30" Click="UpdateCombo_Click" Tag="MyMinus"/>
+                            <TextBlock x:Name="txtMyComboQty" Text="0" Foreground="White" Margin="15,0" VerticalAlignment="Center" FontWeight="Bold"/>
+                            <Button Content="+" Width="30" Click="UpdateCombo_Click" Tag="MyPlus"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border Background="#151516" CornerRadius="12" Padding="20" Margin="0,0,0,10">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="FAMILY COMBO (155.000đ)" Foreground="White" FontWeight="Bold"/>
+                            <TextBlock Text="2 Bắp lớn + 2 Nước siêu lớn + 1 Snack" Foreground="Gray" FontSize="11"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="-" Width="30" Click="UpdateCombo_Click" Tag="FamilyMinus"/>
+                            <TextBlock x:Name="txtFamilyComboQty" Text="0" Foreground="White" Margin="15,0" VerticalAlignment="Center" FontWeight="Bold"/>
+                            <Button Content="+" Width="30" Click="UpdateCombo_Click" Tag="FamilyPlus"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <StackPanel x:Name="Step5" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="ĐẶT VÉ THÀNH CÔNG!" Foreground="#D4A05D" FontSize="28" FontWeight="Bold" Margin="0,0,0,20"/>
+                <Border Background="White" Width="180" Height="180" Padding="10">
+                    <TextBlock Text="[ QR CODE ]" Foreground="Black" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
+                </Border>
+                <Button Content="QUAY VỀ TRANG CHỦ" Margin="0,30,0,0" Click="Finish_Click" Padding="20,10" Background="#D4A05D" Foreground="Black" FontWeight="Bold" BorderThickness="0"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="2" x:Name="Footer">
+            <StackPanel>
+                <TextBlock Text="TỔNG TIỀN TẠM TÍNH" Foreground="#555" FontSize="12"/>
+                <TextBlock x:Name="txtTotal" Text="0 đ" Foreground="#D4A05D" FontSize="24" FontWeight="Bold"/>
+            </StackPanel>
+            <Button x:Name="btnNext" Content="TIẾP TỤC" HorizontalAlignment="Right" Width="160" Height="45" Background="#D4A05D" Foreground="Black" FontWeight="Bold" Click="NextStep_Click"/>
+        </Grid>
+    </Grid>
+</Page>

@@ -1,0 +1,90 @@
+﻿<UserControl x:Class="Cinema.AdminViews.ManageAccountsUC"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Foreground="White" FontFamily="Segoe UI">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="280"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#1A1A1B" CornerRadius="15" Margin="0,0,10,0" Padding="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,15">
+                    <TextBlock Text="QUẢN LÝ TÀI KHOẢN &amp; NHÂN VIÊN" FontSize="20" FontWeight="Bold" Foreground="#de3957"/>
+
+                    <Button Content="Làm Mới" Click="btnRefresh_Click" HorizontalAlignment="Right" Width="90" Height="30" 
+                            Background="#de3957" Foreground="White" BorderThickness="0" Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="10"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+
+                <ListView Grid.Row="1" Background="Transparent" BorderThickness="0" Foreground="White" x:Name="AccountsListView" SelectionChanged="AccountsListView_SelectionChanged">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Tên Đăng Nhập" Width="110" DisplayMemberBinding="{Binding Username}"/>
+                            <GridViewColumn Header="Họ Tên Đầy Đủ" Width="150" DisplayMemberBinding="{Binding FullName}"/>
+                            <GridViewColumn Header="Quyền (Role)" Width="90" DisplayMemberBinding="{Binding Role}"/>
+                            <GridViewColumn Header="Trạng Thái" Width="80" DisplayMemberBinding="{Binding Status}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Grid>
+        </Border>
+
+        <Border Grid.Column="1" Background="#271E24" CornerRadius="15" Padding="20">
+            <StackPanel>
+                <TextBlock Text="THÔNG TIN CHI TIẾT" FontSize="18" FontWeight="Bold" Foreground="White" Margin="0,0,0,20"/>
+
+                <TextBlock Text="Tên đăng nhập (Chỉ xem):" Foreground="#AAAAAA" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtUsername" Height="30" Background="#454545" Foreground="Gray" BorderThickness="0" Padding="5" Margin="0,0,0,10" IsReadOnly="True"/>
+
+                <TextBlock Text="Mật khẩu:" Foreground="#AAAAAA" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtPassword" Height="30" Background="#454545" Foreground="White" BorderThickness="0" Padding="5" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Họ Tên Đầy Đủ:" Foreground="#AAAAAA" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtFullName" Height="30" Background="#454545" Foreground="White" BorderThickness="0" Padding="5" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Phân quyền:" Foreground="#AAAAAA" Margin="0,0,0,5"/>
+                <ComboBox x:Name="cmbRole" Height="30" Margin="0,0,0,10">
+                    <ComboBoxItem Content="Customer"/>
+                    <ComboBoxItem Content="Staff"/>
+                    <ComboBoxItem Content="Admin"/>
+                </ComboBox>
+
+                <TextBlock Text="Trạng thái:" Foreground="#AAAAAA" Margin="0,0,0,5"/>
+                <ComboBox x:Name="cmbStatus" Height="30" Margin="0,0,0,10">
+                    <ComboBoxItem Content="Active"/>
+                    <ComboBoxItem Content="Locked"/>
+                </ComboBox>
+
+                <Border Background="#3D1A20" CornerRadius="10" Padding="10" Margin="0,5,0,15">
+                    <StackPanel>
+                        <TextBlock Text="Xác nhận SuperAdmin (ahihi):" Foreground="#de3957" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <PasswordBox x:Name="txtSuperAdminPass" Height="30" Background="#1A1A1B" Foreground="White" BorderThickness="0" Padding="5"/>
+                    </StackPanel>
+                </Border>
+
+                <Grid>
+                    <Button Content="Cấp Quyền/Lưu" Click="btnSave_Click"
+                            Width="110" Height="35" Background="#4CAF50" Foreground="White" 
+                            BorderThickness="0" Cursor="Hand" HorizontalAlignment="Left"/>
+
+                    <Button Content="Xóa Account" Click="btnDelete_Click"
+                            Width="110" Height="35" Background="#de3957" Foreground="White" 
+                            BorderThickness="0" Cursor="Hand" HorizontalAlignment="Right"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

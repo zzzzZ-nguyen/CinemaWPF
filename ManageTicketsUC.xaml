@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="Cinema.AdminViews.ManageTicketsUC"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Foreground="White" FontFamily="Segoe UI" Background="#0A0A0B">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="QUẢN LÝ VÉ ĐẶT" FontSize="24" FontWeight="Bold" Foreground="#de3957" Margin="0,0,0,20"/>
+
+        <Border Grid.Row="1" Background="#1A1A1B" CornerRadius="15" Padding="15">
+            <ListView x:Name="TicketsListView" Background="Transparent" BorderThickness="0" Foreground="White">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Mã Vé" Width="100" DisplayMemberBinding="{Binding BookingID}"/>
+                        <GridViewColumn Header="Tên Phim" Width="180" DisplayMemberBinding="{Binding MovieTitle}"/>
+                        <GridViewColumn Header="Rạp Chiếu" Width="150" DisplayMemberBinding="{Binding TheaterName}"/>
+                        <GridViewColumn Header="Ngày Chiếu" Width="100" DisplayMemberBinding="{Binding Date}"/>
+                        <GridViewColumn Header="Giờ" Width="80" DisplayMemberBinding="{Binding ShowTime}"/>
+                        <GridViewColumn Header="Tổng Tiền" Width="120" DisplayMemberBinding="{Binding TotalPrice}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Border>
+    </Grid>
+</UserControl>

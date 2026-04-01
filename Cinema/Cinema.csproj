@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{AA24B494-8465-4D06-9341-63ED6574F3E4}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Cinema</RootNamespace>
+    <AssemblyName>Cinema</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="ManageAccountsUC.xaml.cs">
+      <DependentUpon>ManageAccountsUC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ManageMoviesUC.xaml.cs">
+      <DependentUpon>ManageMoviesUC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ManageSchedulesUC.xaml.cs">
+      <DependentUpon>ManageSchedulesUC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ManageTicketsUC.xaml.cs">
+      <DependentUpon>ManageTicketsUC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DatabaseHelper.cs" />
+    <Compile Include="Models\DataModels.cs" />
+    <Compile Include="SmoothScroll\ScrollViewerExtend.cs" />
+    <Compile Include="SmoothScroll\SmoothScrollViewer.cs" />
+    <Compile Include="StaffUC.xaml.cs">
+      <DependentUpon>StaffUC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="trangkhach\AssitWindow.xaml.cs">
+      <DependentUpon>AssitWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="LoginWindow.xaml.cs">
+      <DependentUpon>LoginWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="trangkhach\BookingPage.xaml.cs">
+      <DependentUpon>BookingPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="trangkhach\MovieDetailPage.xaml.cs">
+      <DependentUpon>MovieDetailPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="trangkhach\MyTicketsPage.xaml.cs">
+      <DependentUpon>MyTicketsPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="trangkhach\SchedulePage.xaml.cs">
+      <DependentUpon>SchedulePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\AccountUC.xaml.cs">
+      <DependentUpon>AccountUC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\CinemaUC.xaml.cs">
+      <DependentUpon>CinemaUC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\FriendsonlineUC.xaml.cs">
+      <DependentUpon>FriendsonlineUC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\MovieItemUC.xaml.cs">
+      <DependentUpon>MovieItemUC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\MoviesUC.xaml.cs">
+      <DependentUpon>MoviesUC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\RecentlyPlayedUC.xaml.cs">
+      <DependentUpon>RecentlyPlayedUC.xaml</DependentUpon>
+    </Compile>
+    <Page Include="ManageAccountsUC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ManageMoviesUC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ManageSchedulesUC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ManageTicketsUC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="StaffUC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="trangkhach\AssitWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="LoginWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="trangkhach\BookingPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="trangkhach\MovieDetailPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="trangkhach\MyTicketsPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="trangkhach\SchedulePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\AccountUC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\CinemaUC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\FriendsonlineUC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\MovieItemUC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\MoviesUC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\RecentlyPlayedUC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Resource Include="fonts\Okashi-Regular.ttf" />
+    <Resource Include="fonts\Okashi.ttf" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Img\pxf.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Img\blackclover.jpg" />
+    <Resource Include="Img\bleach.jpg" />
+    <Resource Include="Img\category_def.png" />
+    <Resource Include="Img\category_sel.png" />
+    <Resource Include="Img\download_def.png" />
+    <Resource Include="Img\download_sel.png" />
+    <Resource Include="Img\favorites_def.png" />
+    <Resource Include="Img\favorites_sel.png" />
+    <Resource Include="Img\friends_def.png" />
+    <Resource Include="Img\friends_sel.png" />
+    <Resource Include="Img\goku.jpg" />
+    <Resource Include="Img\home_def.png" />
+    <Resource Include="Img\home_sel.png" />
+    <Resource Include="Img\hxh.jpg" />
+    <Resource Include="Img\jjk.jpg" />
+    <Resource Include="Img\kny.jpg" />
+    <Resource Include="Img\lib_def.png" />
+    <Resource Include="Img\lib_sel.png" />
+    <Resource Include="Img\message_ico.png" />
+    <Resource Include="Img\naruto.jpg" />
+    <Resource Include="Img\notification_ico.png" />
+    <Resource Include="Img\onepiece.jpg" />
+    <Resource Include="Img\search_ico.png" />
+    <Resource Include="Img\settings_def.png" />
+    <Resource Include="Img\settings_sel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Img\movieicon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Img2\21.jpg" />
+    <Resource Include="Img2\image030-34.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="1.mp4">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Resource Include="avatas\nguyen.png" />
+    <Resource Include="Img\next.png" />
+    <Resource Include="Img\back_ico.png" />
+    <Resource Include="Img\logouef.png" />
+    <Resource Include="avatas\cuong.png" />
+    <Resource Include="avatas\duy.png" />
+    <Resource Include="avatas\khang.png" />
+    <Resource Include="avatas\quan.png" />
+    <Resource Include="Img\bauvattroicho.jpg" />
+    <Resource Include="Img\bus.jpg" />
+    <Resource Include="Img\chungsedoatmang.jpg" />
+    <Resource Include="Img\codau.jpg" />
+    <Resource Include="Img\cunhaykydieu.jpg" />
+    <Resource Include="Img\greenland2.jpg" />
+    <Resource Include="Img\hi.jpg" />
+    <Resource Include="Img\khongconchungta.jpg" />
+    <Resource Include="Img\latieuhacchienky.jpg" />
+    <Resource Include="Img\mario.jpg" />
+    <Resource Include="Img\projecthailmary.jpg" />
+    <Resource Include="Img\projecty.jpg" />
+    <Resource Include="Img\quynhaptrang2.jpg" />
+    <Resource Include="Img\straykids.jpg" />
+    <Resource Include="Img\tai.jpg" />
+    <Resource Include="Img\thooi.jpg" />
+    <Resource Include="Img\tiengthet7.jpg" />
+    <Resource Include="Img\toipham101.jpg" />
+    <Resource Include="Img\tuhodainao.jpg" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

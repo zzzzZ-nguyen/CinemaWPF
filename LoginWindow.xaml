@@ -1,0 +1,100 @@
+﻿<Window x:Class="Cinema.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cinema Login" Height="450" Width="800" 
+        WindowStartupLocation="CenterScreen" WindowStyle="None" 
+        AllowsTransparency="True" Background="Transparent"
+        MouseDown="Window_MouseDown"
+        FontFamily="{StaticResource OkashiFont}">
+
+    <Border CornerRadius="15" ClipToBounds="True">
+        <Grid>
+            <MediaElement x:Name="mediaElement" Source="1.mp4" 
+                          LoadedBehavior="Play" UnloadedBehavior="Manual"
+                          MediaEnded="MediaElement_MediaEnded"
+                          Stretch="UniformToFill" />
+
+            <Grid HorizontalAlignment="Right" Width="350">
+                <Border Background="#B3000000"/>
+
+                <Button Content="✕" Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Top" 
+                        Margin="10" Background="Transparent" Foreground="White" FontSize="16" FontWeight="Bold" 
+                        BorderThickness="0" Cursor="Hand" Click="CloseBtn_Click"/>
+
+                <StackPanel x:Name="LoginPanel" Visibility="Visible" VerticalAlignment="Center">
+                    <TextBlock Text="Sign In" HorizontalAlignment="Center" FontSize="35" Foreground="White" Margin="0,0,0,40"/>
+
+                    <TextBlock Text="Username" Foreground="LightGray" FontSize="13" Margin="35,0,0,5"/>
+                    <Border Width="280" Height="40" CornerRadius="10" Background="#4DFFFFFF" BorderBrush="Gray" BorderThickness="1">
+                        <TextBox x:Name="txtUsernameLogin" Background="Transparent" BorderThickness="0" Foreground="White" 
+                                 FontSize="15" VerticalAlignment="Center" Padding="10,0"/>
+                    </Border>
+
+                    <TextBlock Text="Password" Foreground="LightGray" FontSize="13" Margin="35,15,0,5"/>
+                    <Border Width="280" Height="40" CornerRadius="10" Background="#4DFFFFFF" BorderBrush="Gray" BorderThickness="1">
+                        <PasswordBox x:Name="txtPasswordLogin" Background="Transparent" BorderThickness="0" Foreground="White" 
+                                     FontSize="15" VerticalAlignment="Center" Padding="10,0"/>
+                    </Border>
+
+                    <Button Margin="0,30,0,0" Width="180" Height="40" Cursor="Hand" Click="LoginBtn_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#aa4413" CornerRadius="10" BorderThickness="1" BorderBrush="White">
+                                    <TextBlock Text="Sign In" Foreground="White" HorizontalAlignment="Center" 
+                                               FontSize="16" VerticalAlignment="Center" FontFamily="{StaticResource OkashiFont}"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                        <TextBlock Text="Don't have an account? " Foreground="LightGray" FontSize="13"/>
+                        <TextBlock Text="Sign Up" Foreground="#de3957" FontSize="13" FontWeight="Bold" Cursor="Hand" MouseLeftButtonDown="ToggleToRegister_Click"/>
+                    </StackPanel>
+                </StackPanel>
+
+
+                <StackPanel x:Name="RegisterPanel" Visibility="Collapsed" VerticalAlignment="Center">
+                    <TextBlock Text="Sign Up" HorizontalAlignment="Center" FontSize="35" Foreground="White" Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Username" Foreground="LightGray" FontSize="13" Margin="35,0,0,5"/>
+                    <Border Width="280" Height="35" CornerRadius="10" Background="#4DFFFFFF" BorderBrush="Gray" BorderThickness="1">
+                        <TextBox x:Name="txtUsernameReg" Background="Transparent" BorderThickness="0" Foreground="White" FontSize="14" VerticalAlignment="Center" Padding="10,0"/>
+                    </Border>
+
+                    <TextBlock Text="Email" Foreground="LightGray" FontSize="13" Margin="35,10,0,5"/>
+                    <Border Width="280" Height="35" CornerRadius="10" Background="#4DFFFFFF" BorderBrush="Gray" BorderThickness="1">
+                        <TextBox x:Name="txtEmailReg" Background="Transparent" BorderThickness="0" Foreground="White" FontSize="14" VerticalAlignment="Center" Padding="10,0"/>
+                    </Border>
+
+                    <TextBlock Text="Password" Foreground="LightGray" FontSize="13" Margin="35,10,0,5"/>
+                    <Border Width="280" Height="35" CornerRadius="10" Background="#4DFFFFFF" BorderBrush="Gray" BorderThickness="1">
+                        <PasswordBox x:Name="txtPasswordReg" Background="Transparent" BorderThickness="0" Foreground="White" FontSize="14" VerticalAlignment="Center" Padding="10,0"/>
+                    </Border>
+
+                    <TextBlock Text="Confirm Password" Foreground="LightGray" FontSize="13" Margin="35,10,0,5"/>
+                    <Border Width="280" Height="35" CornerRadius="10" Background="#4DFFFFFF" BorderBrush="Gray" BorderThickness="1">
+                        <PasswordBox x:Name="txtConfirmPasswordReg" Background="Transparent" BorderThickness="0" Foreground="White" FontSize="14" VerticalAlignment="Center" Padding="10,0"/>
+                    </Border>
+
+                    <Button Margin="0,20,0,0" Width="180" Height="40" Cursor="Hand" Click="RegisterBtn_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#de3957" CornerRadius="10" BorderThickness="1" BorderBrush="White">
+                                    <TextBlock Text="Create Account" Foreground="White" HorizontalAlignment="Center" 
+                                               FontSize="16" VerticalAlignment="Center" FontFamily="{StaticResource OkashiFont}"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
+                        <TextBlock Text="Already have an account? " Foreground="LightGray" FontSize="13"/>
+                        <TextBlock Text="Sign In" Foreground="#aa4413" FontSize="13" FontWeight="Bold" Cursor="Hand" MouseLeftButtonDown="ToggleToLogin_Click"/>
+                    </StackPanel>
+                </StackPanel>
+
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="Cinema.AdminViews.StaffUC"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:uc="clr-namespace:Cinema.UserControls" 
+             xmlns:smsc="clr-namespace:Cinema.SmoothScroll"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800" Background="Transparent">
+
+    <Border CornerRadius="20" Background="White">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition/>
+                <RowDefinition Height="50"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="TEAM MEMBERS" FontSize="22" FontWeight="Bold" Foreground="#de3957" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="20 0 0 0"/>
+
+            <Border x:Name="backtoStart" Height="30" Width="30" VerticalAlignment="Top" Visibility="Hidden" HorizontalAlignment="Right" Margin="10 10 30 0" MouseLeftButtonDown="backtoStart_MouseLeftButtonDown" Cursor="Hand">
+                <Border.Background>
+                    <ImageBrush ImageSource="/Img/back_ico.png"/>
+                </Border.Background>
+            </Border>
+
+            <Border VerticalAlignment="Center" HorizontalAlignment="Center" Width="200" Height="30" CornerRadius="10" Background="#c6c6c6">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="/Img/search_ico.png" Width="20" Margin="10 0 0 0"/>
+                    <TextBlock Text="Search..." VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="15" Margin="45 0 0 0" Foreground="#2c2c2c"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Border x:Name="backScrollbtn" Width="60" Height="30" CornerRadius="10" Background="Transparent" Margin="0 0 10 0" MouseLeftButtonDown="backScrollbtn_MouseLeftButtonDown" Cursor="Hand">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+                        <Image Source="/Img/back_ico.png" Width="12" Margin="0 0 8 0"/>
+                        <TextBlock Text="Back" FontWeight="DemiBold"/>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="nextScrollbtn" Width="60" Height="30" CornerRadius="10" Background="Transparent" Margin="10 0 0 0" MouseLeftButtonDown="nextScrollbtn_MouseLeftButtonDown" Cursor="Hand">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <TextBlock Text="Next" FontWeight="DemiBold"/>
+                        <Image Source="/Img/next.png" Width="12" Margin="8 0 0 0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <smsc:SmoothScrollViewer Grid.Row="1" Grid.RowSpan="2" Margin="0 0 0 50" x:Name="scrollViewer" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Hidden">
+                <Grid Grid.Row="1">
+                    <StackPanel Grid.Row="1" Orientation="Horizontal">
+                        <uc:CinemaUC x:Name="Nguyen" Margin="10 0 0 0" WidthGrid="233" HeightGrid="340" BirdName="Đức Nguyên" Color1="#d92d21" Color2="#a51d14" Image="/avatas/nguyen.png" MouseLeftButtonDown="Nguyen_MouseLeftButtonDown"/>
+                        <uc:CinemaUC x:Name="Cuong" Margin="10 0 0 0" WidthGrid="233" HeightGrid="340" BirdName="Trí Cường" Color1="#eeb656" Color2="#dd9822" Image="/avatas/cuong.png" MouseLeftButtonDown="Cuong_MouseLeftButtonDown"/>
+                        <uc:CinemaUC x:Name="Duy" Margin="10 0 0 0" WidthGrid="233" HeightGrid="340" BirdName="Tiến Duy" Color1="#e8adbe" Color2="#d57189" Image="/avatas/duy.png" MouseLeftButtonDown="Duy_MouseLeftButtonDown"/>
+                        <uc:CinemaUC x:Name="Quan" Margin="10 0 0 0" WidthGrid="233" HeightGrid="340" BirdName="Minh Quan" Color1="#5c6273" Color2="#252831" Image="/avatas/quan.png" MouseLeftButtonDown="Quan_MouseLeftButtonDown"/>
+                        <uc:CinemaUC x:Name="Kha" Margin="10 0 0 0" WidthGrid="233" HeightGrid="340" BirdName="Nam Kha" Color1="#b33140" Color2="#630913" Image="/avatas/khang.png" MouseLeftButtonDown="Kha_MouseLeftButtonDown"/>
+                    </StackPanel>
+                </Grid>
+            </smsc:SmoothScrollViewer>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,74 @@
+﻿<Page x:Class="Cinema.trangkhach.SchedulePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:av="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      mc:Ignorable="av" 
+      Title="Lịch chiếu" Background="#0A0A0B" av:DesignHeight="310.242" av:DesignWidth="672.188">
+    <Page.Resources>
+        <Style x:Key="TimeButtonStyle" TargetType="{x:Type Button}">
+            <Style.Resources>
+                <Style TargetType="{x:Type Border}">
+                    <Setter Property="CornerRadius" Value="8"/>
+                </Style>
+            </Style.Resources>
+            <Setter Property="Background" Value="#1A1A1B"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Margin" Value="0,0,15,15"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#333"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="#D4A05D"/>
+                    <Setter Property="Foreground" Value="#D4A05D"/>
+                    <Setter Property="Background" Value="#252526"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="{x:Type ComboBox}">
+            <Setter Property="Background" Value="#E0E0E0"/>
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="10,0"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="30,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="LỊCH CHIẾU CHI TIẾT" Foreground="White" 
+                   FontSize="28" FontWeight="Bold" Margin="0,0,0,30"/>
+
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Hidden" Margin="0,0,0,35">
+            <StackPanel x:Name="DatePanel" Orientation="Horizontal"/>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,30">
+            <ComboBox x:Name="cbTheaterFilter" Width="260" Margin="0,0,20,0">
+                <ComboBoxItem Content="Tất cả các rạp" IsSelected="True"/>
+                <ComboBoxItem Content="CineWorld Bitexco"/>
+                <ComboBoxItem Content="CineWorld Landmark 81"/>
+            </ComboBox>
+            <ComboBox Width="150">
+                <ComboBoxItem Content="2D" IsSelected="True"/>
+                <ComboBoxItem Content="IMAX"/>
+                <ComboBoxItem Content="GOLD CLASS"/>
+            </ComboBox>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="MainSchedulePanel"/>
+        </ScrollViewer>
+    </Grid>
+</Page>
